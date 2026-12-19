@@ -1,12 +1,25 @@
 # ParameterWord: Editable Document Adapter Maintenance
 
+**English** · [简体中文](README.zh-CN.md)
+
 ParameterWord is a research prototype for editing facts stored in model parameters. An editor can compile a fact, propose a revision, check its effect on other answers, and inspect or restore a previous version. PW-Studio exposes these operations in a browser.
 
 [Watch the 1 min 59 s demonstration](video/ParameterWord.mp4) · [Model code and training instructions](models/README.md) · [Studio guide](03_demo_system/README.md)
 
 The demonstration follows a leave policy through two editing sessions. It shows how Studio rejects a revision, publishes a corrected draft, reads an earlier version and restores it. The video uses captured interface states with shortened waits, English narration and embedded captions.
 
-## Start with the tests
+## Models and datasets
+
+| Resource | Contents |
+|---|---|
+| [Trained checkpoints on Hugging Face](https://huggingface.co/mllmagent/ParameterWord) | ParameterWord's trained D2L generator checkpoints for Qwen3.5-4B and Llama-3.1-8B. Download the checkpoint matching your backbone. |
+| [Full ParameterWord dataset on Hugging Face](https://huggingface.co/datasets/mllmagent/ParameterWord) | Full benchmark release. See the [dataset guide](data/README.md) for splits, evaluation groups and validation commands. |
+
+The generator checkpoints are used by PW-LoRA (D2L_train). Download the Qwen or Llama base model separately for live compilation. If Hugging Face requests authentication, sign in with an account that has access to the repository.
+
+## Quick start
+
+### Run the tests
 
 Use Linux and Python 3.12. Run all commands from the repository root. Install a PyTorch build compatible with your hardware before installing the remaining dependencies.
 
@@ -19,7 +32,7 @@ bash 03_demo_system/studio.sh -m pytest -q -rs 03_demo_system/tests
 
 The tests exercise version publication, failed updates, historical reads, rollback, the HTTP API and session creation for all six configurations. The deterministic checks use local fixtures and require no model weights. Three optional equivalence checks use a separate reference implementation and skip when it is absent.
 
-## Run PW-Studio
+### Launch PW-Studio
 
 ```bash
 bash 03_demo_system/studio.sh
