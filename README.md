@@ -2,9 +2,9 @@
 
 ParameterWord is a research prototype for editing facts stored in model parameters. An editor can compile a fact, propose a revision, check its effect on other answers, and inspect or restore a previous version. PW-Studio exposes these operations in a browser.
 
-[Three-minute walkthrough](video/PW-Studio-Walkthrough.mp4) · [Full presentation](video/ParameterWord_Extended.mp4) · [English transcript](video/Narration_Extended.md) · [Studio guide](03_demo_system/README.md)
+[Watch the 1 min 59 s demonstration](video/ParameterWord.mp4) · [Studio guide](03_demo_system/README.md)
 
-The walkthrough follows a policy revision across two sessions. It shows a rejected edit, a successful update, a historical read and a rollback. The recording uses captured interface states with shortened waits. English subtitles are available for the [walkthrough](video/PW-Studio-Walkthrough.en.srt) and [full presentation](video/ParameterWord_Extended.en.srt).
+The demonstration follows a leave policy through two editing sessions. It shows how Studio rejects a revision, publishes a corrected draft, reads an earlier version and restores it. The video uses captured interface states with shortened waits, English narration and embedded captions.
 
 ## Start with the tests
 
@@ -55,4 +55,4 @@ Provide one matching checkpoint per backbone. Set `PW_OUTPUT_ROOT` to choose a p
 
 Target recall measures the registered question after supervised compilation. The block controls use separate questions to assess transfer. The paired validation study deliberately forces activation and uses separate control and held-out questions. Its unsafe acceptance rate is conditional on unsafe proposals. It should be interpreted separately from the main evaluation's regression rate.
 
-The public release includes code and demonstrations. Evaluation records, model weights, saved sessions and experiment caches remain external. The experiment drivers require these inputs for full numerical reproduction. See the [experiment notes](investllm/README.md) for dependencies and evaluation order.
+The [benchmark and Studio records](data/README.md) include the original corpus, the five-group evaluation, the Studio case definitions and the paired predictions for the live validation table. The [experiment notes](investllm/README.md) describe the evaluation order. Model weights, private sessions and intermediate caches remain external.

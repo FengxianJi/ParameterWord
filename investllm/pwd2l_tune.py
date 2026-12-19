@@ -3,6 +3,7 @@ import torch
 import torch.nn.functional as F
 from hier_fit import hp,anchors
 from d2l_chunks import SCALE
+from answer_spans import answer_pattern
 
 def tune(run,es,params):
     n=len(es)
@@ -49,7 +50,7 @@ def tune(run,es,params):
         w=w/torch.zeros(n,device='cuda').scatter_add_(0,row,w)[row]
         return c+[target,w]
     ps=[run.prompt(e['target']['question'],e['cut']) for e in es]
-    assert all(e['new_answer'].casefold() not in p.casefold() for e,p in zip(es,ps))
+    assert all(not answer_pattern(e['new_answer']).search(p) for e,p in zip(es,ps))
     t=cache(ps,[run.tok.encode(e['new_answer'],add_special_tokens=False)+[run.tok.eos_token_id] for e in es],False)
     aps=[[run.prompt(q,e['cut']) for e in es] for q in anchors]
     ans=run.generate(sum(aps,[]),n=20,raw=True)

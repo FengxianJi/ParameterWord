@@ -1,0 +1,2 @@
+data/**/*.jsonl -text whitespace=cr-at-eol
+data/**/*.json -text whitespace=cr-at-eol

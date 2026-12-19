@@ -5,7 +5,7 @@ from functools import lru_cache
 
 @lru_cache
 def _read():
-    return json.loads(Path("link/investllm/rank128/questions.json").read_text())
+    return json.loads(Path("data/studio/questions.json").read_text())
 
 class Questions:
     def __getitem__(self, index):

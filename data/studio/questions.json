@@ -1,0 +1,156 @@
+{
+  "topics": [
+    "joint clinical entity and relation extraction",
+    "noncooperative task dialogue",
+    "audio description corpus",
+    "multimodal representation and fusion",
+    "gender bias in abuse detection",
+    "finding reasons for emotions",
+    "pronoun translation benchmark",
+    "distant supervision for extracting relations",
+    "German legal entity corpus",
+    "simultaneous interpreting",
+    "XML compression and storage",
+    "wind and terrain",
+    "traffic volume and per-rider risk",
+    "tolerance and reinforcement",
+    "seasonal travel",
+    "weather and power demand in Alberta",
+    "limestone erosion and caves",
+    "household electricity demand and neighborhood activities",
+    "mammalian gas exchange",
+    "colors of gas discharge signs",
+    "Denver defensive statistics",
+    "championship game records",
+    "a royal wedding in Cyprus",
+    "subscription television channel plans",
+    "oxygen-containing organic chemistry",
+    "ferry routes from North Shields",
+    "discriminatory barriers to imports",
+    "museum collections and acquisitions",
+    "protests at a nuclear test site",
+    "climate panel membership"
+  ],
+  "pairs": [
+    [
+      [
+        "At which of 2 PM and 7 PM would Tom save more bytes at the same maximum compression rate?",
+        "7 PM",
+        "2 PM"
+      ],
+      [
+        "At the stated maximum reduction, how many gigabytes would remain from the 6 PM batch?",
+        "8",
+        "32"
+      ]
+    ],
+    [
+      [
+        "Which day should Steve choose for kite flying if he wants stronger winds?",
+        "Tuesday",
+        "Monday"
+      ],
+      [
+        "Which place should Steve choose for the sheltered picnic?",
+        "Heaven\u2019s Valley",
+        "Mount Smith"
+      ]
+    ],
+    [
+      [
+        "Applying the per-cyclist trend to the riders, which day has lower individual risk, Friday or Thursday?",
+        "Thursday",
+        "Friday"
+      ],
+      [
+        "Under the stated model, which day between Saturday and Monday would have more total crashes for these riders?",
+        "Monday",
+        "Saturday"
+      ]
+    ],
+    [
+      [
+        "If the tolerance rule transfers to rope use, who has had more exposure and hence would be expected to develop greater tolerance, Dee or Sung?",
+        "Sung",
+        "Dee"
+      ],
+      [
+        "Under the tolerance analogy, who has fewer repetitions and would be expected to develop less tolerance, Hank or Mac?",
+        "Mac",
+        "Hank"
+      ]
+    ],
+    [
+      [
+        "Which of his two available travel windows should Bob use for the trip to Peru for warmth?",
+        "December and January",
+        "July and August"
+      ],
+      [
+        "Which destination should Bob choose for the earlier window for warmth?",
+        "Arizona",
+        "Peru"
+      ]
+    ],
+    [
+      [
+        "Which day of Alberta\u2019s unusual week would have higher demand due to temperature, Saturday or Monday?",
+        "Saturday",
+        "Monday"
+      ],
+      [
+        "Which day would have higher weather-driven demand, Thursday or Wednesday?",
+        "Wednesday",
+        "Thursday"
+      ]
+    ],
+    [
+      [
+        "Which day is Craig more likely to see the landscape created by dissolution of carbonate rock?",
+        "Friday",
+        "Monday"
+      ],
+      [
+        "Which rock is most likely at the second destination on Craig\u2019s itinerary?",
+        "limestone",
+        "granite"
+      ]
+    ],
+    [
+      [
+        "Which day has an appliance use reason for increased demand in the neighborhood, Wednesday or Friday?",
+        "Wednesday",
+        "Friday"
+      ],
+      [
+        "Which day has a heat-driven reason for increased demand in the neighborhood, Tuesday or Saturday?",
+        "Saturday",
+        "Tuesday"
+      ]
+    ],
+    [
+      [
+        "Which dissection specimen should Bob examine for the tiny sacs described?",
+        "rat",
+        "fish"
+      ],
+      [
+        "Which structures should Bob look for in the mammalian specimen from his dissection class?",
+        "alveoli",
+        "gills"
+      ]
+    ],
+    [
+      [
+        "Which noble gas would produce the color of Bob\u2019s open sign?",
+        "krypton",
+        "neon"
+      ],
+      [
+        "Which noble gas would produce the color of Bob\u2019s sale sign?",
+        "xenon",
+        "krypton"
+      ]
+    ]
+  ]
+}

@@ -4,7 +4,7 @@ Run the drivers from the repository root. Use `bash 03_demo_system/studio.sh scr
 
 ## Inputs and outputs
 
-The benchmark loader expects a local `data/` directory containing the original split and the five-group expansion. It verifies file digests against the supplied receipt. Run `python investllm/pwd2l_data.py` to validate the lifecycle requests before allocating GPUs. Generated artifacts go under `link/investllm/`. The controlled routing comparison also reads local probes from `link/investllm/rank128/questions.json` and previously compiled rank partitions.
+The benchmark loader expects a local `data/` directory containing the original split and the five-group expansion. It verifies file digests against the supplied receipt. Run `python investllm/pwd2l_data.py` to validate the lifecycle requests before allocating GPUs. Generated artifacts go under `link/investllm/`. The controlled routing comparison also reads local probes from `data/studio/questions.json` and previously compiled rank partitions.
 
 ## Main evaluation
 

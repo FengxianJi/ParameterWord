@@ -7,11 +7,7 @@
 !/investllm/
 !/video/
 /video/*
-!/video/ParameterWord_Extended.mp4
-!/video/ParameterWord_Extended.en.srt
-!/video/PW-Studio-Walkthrough.mp4
-!/video/PW-Studio-Walkthrough.en.srt
-!/video/Narration_Extended.md
+!/video/ParameterWord.mp4
 **/__pycache__/
 **/.pytest_cache/
 **/.venv/
@@ -27,3 +23,6 @@
 **/sessions/
 **/link/
 /03_demo_system/ParameterWord.md
+!/data/
+!/data/*/dataset/*.jsonl
+!/.gitattributes

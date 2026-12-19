@@ -1,6 +1,7 @@
 """Train independent PW q/v intervals and KV prefixes. Replay the frozen guarded reader."""
 from pwd2l_run import *
 import hier_fit as hf
+from answer_spans import answer_pattern
 from pwd2l_5x_score import paths,root
 from pwd2l_reader import retain
 dest=out.parent/'pw_guard'
@@ -44,7 +45,7 @@ class PW(Runner):
         for e in es:
             q=re.sub(re.escape(e['new_answer']),'[PARAM_SLOT]',e['target']['question'],flags=re.I)
             p=self.prompt(q,e['cut'])
-            assert e['new_answer'].casefold() not in p.casefold()
+            assert not answer_pattern(e['new_answer']).search(p)
             pairs.append((p,hf.ids(e['new_answer'])+[self.tok.eos_token_id]))
         tc=hf.cache(pairs)
         ac=[]

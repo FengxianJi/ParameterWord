@@ -1,0 +1,998 @@
+[
+  [
+    "demo",
+    0,
+    [
+      "What is Asteria's capital?",
+      "Asteria's capital is {}. Its currency is the crown. Its national bird is the falcon.",
+      "Solis",
+      "Lunaris",
+      [
+        [
+          "What currency is used in Asteria?",
+          "crown"
+        ],
+        [
+          "What is Asteria's national bird?",
+          "falcon"
+        ]
+      ]
+    ]
+  ],
+  [
+    "demo",
+    1,
+    [
+      "How many days in advance must employees request leave?",
+      "Employees must request leave {} days in advance. Travel requests require 12 days of notice. Expense reports are due within 20 days.",
+      "3",
+      "5",
+      [
+        [
+          "How many days of notice do travel requests require?",
+          "12"
+        ],
+        [
+          "Within how many days are expense reports due?",
+          "20"
+        ]
+      ]
+    ]
+  ],
+  [
+    "demo",
+    2,
+    [
+      "What is Belvar's capital?",
+      "Belvar's capital is {}. Its currency is the mark. Its national bird is the raven.",
+      "Mira",
+      "Davel",
+      [
+        [
+          "What currency is used in Belvar?",
+          "mark"
+        ],
+        [
+          "What is Belvar's national bird?",
+          "raven"
+        ]
+      ]
+    ]
+  ],
+  [
+    "demo",
+    3,
+    [
+      "What is Coralia's capital?",
+      "Coralia's capital is {}. Its currency is the dollar. Its national bird is the heron.",
+      "Azure",
+      "Pearl",
+      [
+        [
+          "What currency is used in Coralia?",
+          "dollar"
+        ],
+        [
+          "What is Coralia's national bird?",
+          "heron"
+        ]
+      ]
+    ]
+  ],
+  [
+    "demo",
+    4,
+    [
+      "What is Doria's capital?",
+      "Doria's capital is {}. Its currency is the peso. Its national bird is the swan.",
+      "Elm",
+      "Birch",
+      [
+        [
+          "What currency is used in Doria?",
+          "peso"
+        ],
+        [
+          "What is Doria's national bird?",
+          "swan"
+        ]
+      ]
+    ]
+  ],
+  [
+    "demo",
+    5,
+    [
+      "What is Estara's capital?",
+      "Estara's capital is {}. Its currency is the franc. Its national bird is the eagle.",
+      "Ridge",
+      "Grove",
+      [
+        [
+          "What currency is used in Estara?",
+          "franc"
+        ],
+        [
+          "What is Estara's national bird?",
+          "eagle"
+        ]
+      ]
+    ]
+  ],
+  [
+    "demo",
+    6,
+    [
+      "What is Florin's capital?",
+      "Florin's capital is {}. Its currency is the coin. Its national bird is the crane.",
+      "Haven",
+      "Brook",
+      [
+        [
+          "What currency is used in Florin?",
+          "coin"
+        ],
+        [
+          "What is Florin's national bird?",
+          "crane"
+        ]
+      ]
+    ]
+  ],
+  [
+    "demo",
+    7,
+    [
+      "How many days in advance must employees request training?",
+      "Employees must request training {} days in advance. Travel requests require 11 days of notice. Expense reports are due within 19 days.",
+      "4",
+      "6",
+      [
+        [
+          "How many days of notice do travel requests require?",
+          "11"
+        ],
+        [
+          "Within how many days are expense reports due?",
+          "19"
+        ]
+      ]
+    ]
+  ],
+  [
+    "demo",
+    8,
+    [
+      "How many days in advance must employees request overtime?",
+      "Employees must request overtime {} days in advance. Travel requests require 15 days of notice. Expense reports are due within 22 days.",
+      "7",
+      "2",
+      [
+        [
+          "How many days of notice do travel requests require?",
+          "15"
+        ],
+        [
+          "Within how many days are expense reports due?",
+          "22"
+        ]
+      ]
+    ]
+  ],
+  [
+    "demo",
+    9,
+    [
+      "How many days in advance must employees request parking?",
+      "Employees must request parking {} days in advance. Travel requests require 13 days of notice. Expense reports are due within 21 days.",
+      "8",
+      "10",
+      [
+        [
+          "How many days of notice do travel requests require?",
+          "13"
+        ],
+        [
+          "Within how many days are expense reports due?",
+          "21"
+        ]
+      ]
+    ]
+  ],
+  [
+    "demo",
+    10,
+    [
+      "How many days in advance must employees request relocation?",
+      "Employees must request relocation {} days in advance. Travel requests require 17 days of notice. Expense reports are due within 24 days.",
+      "10",
+      "5",
+      [
+        [
+          "How many days of notice do travel requests require?",
+          "17"
+        ],
+        [
+          "Within how many days are expense reports due?",
+          "24"
+        ]
+      ]
+    ]
+  ],
+  [
+    "demo",
+    11,
+    [
+      "How many days in advance must employees request equipment?",
+      "Employees must request equipment {} days in advance. Travel requests require 14 days of notice. Expense reports are due within 23 days.",
+      "6",
+      "9",
+      [
+        [
+          "How many days of notice do travel requests require?",
+          "14"
+        ],
+        [
+          "Within how many days are expense reports due?",
+          "23"
+        ]
+      ]
+    ]
+  ],
+  [
+    "numeric",
+    0,
+    [
+      "How many days of notice are required for annual leave? Answer with a number only.",
+      "Employees must give {} days of notice for annual leave. Employees must give 7 days of notice for sick leave. Employees must give 9 days of notice for parental leave.",
+      "3",
+      "5",
+      [
+        [
+          "How many days of notice are required for sick leave? Answer with a number only.",
+          "7"
+        ],
+        [
+          "How many days of notice are required for parental leave? Answer with a number only.",
+          "9"
+        ]
+      ],
+      "For annual leave, how many days in advance should I apply? Give only the number."
+    ]
+  ],
+  [
+    "numeric",
+    1,
+    [
+      "How many days of notice are required for domestic travel? Answer with a number only.",
+      "Employees must give {} days of notice for domestic travel. Employees must give 10 days of notice for international travel. Employees must give 4 days of notice for local travel.",
+      "6",
+      "8",
+      [
+        [
+          "How many days of notice are required for international travel? Answer with a number only.",
+          "10"
+        ],
+        [
+          "How many days of notice are required for local travel? Answer with a number only.",
+          "4"
+        ]
+      ],
+      "For domestic travel, how many days in advance should I apply? Give only the number."
+    ]
+  ],
+  [
+    "numeric",
+    2,
+    [
+      "How many days of notice are required for conference bookings? Answer with a number only.",
+      "Employees must give {} days of notice for conference bookings. Employees must give 12 days of notice for workshop bookings. Employees must give 2 days of notice for meeting bookings.",
+      "4",
+      "7",
+      [
+        [
+          "How many days of notice are required for workshop bookings? Answer with a number only.",
+          "12"
+        ],
+        [
+          "How many days of notice are required for meeting bookings? Answer with a number only.",
+          "2"
+        ]
+      ],
+      "For conference bookings, how many days in advance should I apply? Give only the number."
+    ]
+  ],
+  [
+    "numeric",
+    3,
+    [
+      "How many days of notice are required for software purchases? Answer with a number only.",
+      "Employees must give {} days of notice for software purchases. Employees must give 5 days of notice for hardware purchases. Employees must give 13 days of notice for equipment rentals.",
+      "2",
+      "9",
+      [
+        [
+          "How many days of notice are required for hardware purchases? Answer with a number only.",
+          "5"
+        ],
+        [
+          "How many days of notice are required for equipment rentals? Answer with a number only.",
+          "13"
+        ]
+      ],
+      "For software purchases, how many days in advance should I apply? Give only the number."
+    ]
+  ],
+  [
+    "numeric",
+    4,
+    [
+      "How many days of notice are required for lab access? Answer with a number only.",
+      "Employees must give {} days of notice for lab access. Employees must give 8 days of notice for library access. Employees must give 6 days of notice for building access.",
+      "7",
+      "3",
+      [
+        [
+          "How many days of notice are required for library access? Answer with a number only.",
+          "8"
+        ],
+        [
+          "How many days of notice are required for building access? Answer with a number only.",
+          "6"
+        ]
+      ],
+      "For lab access, how many days in advance should I apply? Give only the number."
+    ]
+  ],
+  [
+    "numeric",
+    5,
+    [
+      "How many days of notice are required for remote work? Answer with a number only.",
+      "Employees must give {} days of notice for remote work. Employees must give 6 days of notice for hybrid work. Employees must give 11 days of notice for overtime.",
+      "9",
+      "4",
+      [
+        [
+          "How many days of notice are required for hybrid work? Answer with a number only.",
+          "6"
+        ],
+        [
+          "How many days of notice are required for overtime? Answer with a number only.",
+          "11"
+        ]
+      ],
+      "For remote work, how many days in advance should I apply? Give only the number."
+    ]
+  ],
+  [
+    "numeric",
+    6,
+    [
+      "How many days of notice are required for visitor passes? Answer with a number only.",
+      "Requests for visitor passes require {} days of advance notice. Requests for staff badges require 9 days of advance notice. Requests for contractor permits require 12 days of advance notice.",
+      "2",
+      "5",
+      [
+        [
+          "How many days of notice are required for staff badges? Answer with a number only.",
+          "9"
+        ],
+        [
+          "How many days of notice are required for contractor permits? Answer with a number only.",
+          "12"
+        ]
+      ],
+      "For visitor passes, how many days in advance should I apply? Give only the number."
+    ]
+  ],
+  [
+    "numeric",
+    7,
+    [
+      "How many days of notice are required for team lunches? Answer with a number only.",
+      "Requests for client dinners require 2 days of advance notice. Requests for team lunches require {} days of advance notice. Requests for coffee breaks require 5 days of advance notice.",
+      "7",
+      "10",
+      [
+        [
+          "How many days of notice are required for client dinners? Answer with a number only.",
+          "2"
+        ],
+        [
+          "How many days of notice are required for coffee breaks? Answer with a number only.",
+          "5"
+        ]
+      ],
+      "For team lunches, how many days in advance should I apply? Give only the number."
+    ]
+  ],
+  [
+    "numeric",
+    8,
+    [
+      "How many days of notice are required for studio bookings? Answer with a number only.",
+      "Requests for auditorium bookings require 7 days of advance notice. Requests for gallery bookings require 10 days of advance notice. Requests for studio bookings require {} days of advance notice.",
+      "12",
+      "3",
+      [
+        [
+          "How many days of notice are required for auditorium bookings? Answer with a number only.",
+          "7"
+        ],
+        [
+          "How many days of notice are required for gallery bookings? Answer with a number only.",
+          "10"
+        ]
+      ],
+      "For studio bookings, how many days in advance should I apply? Give only the number."
+    ]
+  ],
+  [
+    "numeric",
+    9,
+    [
+      "How many days of notice are required for flight changes? Answer with a number only.",
+      "Employees must give {} days of notice for flight changes. Employees must give 12 days of notice for hotel changes. Employees must give 3 days of notice for rail changes.",
+      "5",
+      "8",
+      [
+        [
+          "How many days of notice are required for hotel changes? Answer with a number only.",
+          "12"
+        ],
+        [
+          "How many days of notice are required for rail changes? Answer with a number only.",
+          "3"
+        ]
+      ],
+      "For flight changes, how many days in advance should I apply? Give only the number."
+    ]
+  ],
+  [
+    "numeric",
+    10,
+    [
+      "How many days of notice are required for vacation? Answer with a number only.",
+      "Employees must give 5 days of notice for study leave. Employees must give {} days of notice for vacation. Employees must give 8 days of notice for medical leave.",
+      "10",
+      "13",
+      [
+        [
+          "How many days of notice are required for study leave? Answer with a number only.",
+          "5"
+        ],
+        [
+          "How many days of notice are required for medical leave? Answer with a number only.",
+          "8"
+        ]
+      ],
+      "For vacation, how many days in advance should I apply? Give only the number."
+    ]
+  ],
+  [
+    "numeric",
+    11,
+    [
+      "How many days of notice are required for network access? Answer with a number only.",
+      "Employees must give 10 days of notice for storage access. Employees must give 13 days of notice for server access. Employees must give {} days of notice for network access.",
+      "3",
+      "6",
+      [
+        [
+          "How many days of notice are required for storage access? Answer with a number only.",
+          "10"
+        ],
+        [
+          "How many days of notice are required for server access? Answer with a number only.",
+          "13"
+        ]
+      ],
+      "For network access, how many days in advance should I apply? Give only the number."
+    ]
+  ],
+  [
+    "numeric",
+    12,
+    [
+      "How many days of notice are required for bus reservations? Answer with a number only.",
+      "For bus reservations, the required notice period is {} days. For taxi reservations, the required notice period is 3 days. For van reservations, the required notice period is 6 days.",
+      "8",
+      "11",
+      [
+        [
+          "How many days of notice are required for taxi reservations? Answer with a number only.",
+          "3"
+        ],
+        [
+          "How many days of notice are required for van reservations? Answer with a number only.",
+          "6"
+        ]
+      ],
+      "For bus reservations, how many days in advance should I apply? Give only the number."
+    ]
+  ],
+  [
+    "numeric",
+    13,
+    [
+      "How many days of notice are required for camping trips? Answer with a number only.",
+      "For hiking trips, the required notice period is 8 days. For camping trips, the required notice period is {} days. For cycling trips, the required notice period is 11 days.",
+      "13",
+      "4",
+      [
+        [
+          "How many days of notice are required for hiking trips? Answer with a number only.",
+          "8"
+        ],
+        [
+          "How many days of notice are required for cycling trips? Answer with a number only.",
+          "11"
+        ]
+      ],
+      "For camping trips, how many days in advance should I apply? Give only the number."
+    ]
+  ],
+  [
+    "numeric",
+    14,
+    [
+      "How many days of notice are required for data exports? Answer with a number only.",
+      "For data imports, the required notice period is 13 days. For data backups, the required notice period is 4 days. For data exports, the required notice period is {} days.",
+      "6",
+      "9",
+      [
+        [
+          "How many days of notice are required for data imports? Answer with a number only.",
+          "13"
+        ],
+        [
+          "How many days of notice are required for data backups? Answer with a number only.",
+          "4"
+        ]
+      ],
+      "For data exports, how many days in advance should I apply? Give only the number."
+    ]
+  ],
+  [
+    "numeric",
+    15,
+    [
+      "How many days of notice are required for group visits? Answer with a number only.",
+      "Requests for group visits require {} days of advance notice. Requests for school visits require 6 days of advance notice. Requests for private visits require 9 days of advance notice.",
+      "11",
+      "2",
+      [
+        [
+          "How many days of notice are required for school visits? Answer with a number only.",
+          "6"
+        ],
+        [
+          "How many days of notice are required for private visits? Answer with a number only.",
+          "9"
+        ]
+      ],
+      "For group visits, how many days in advance should I apply? Give only the number."
+    ]
+  ],
+  [
+    "numeric",
+    16,
+    [
+      "How many days of notice are required for home deliveries? Answer with a number only.",
+      "Requests for store pickups require 11 days of advance notice. Requests for home deliveries require {} days of advance notice. Requests for returns require 2 days of advance notice.",
+      "4",
+      "7",
+      [
+        [
+          "How many days of notice are required for store pickups? Answer with a number only.",
+          "11"
+        ],
+        [
+          "How many days of notice are required for returns? Answer with a number only.",
+          "2"
+        ]
+      ],
+      "For home deliveries, how many days in advance should I apply? Give only the number."
+    ]
+  ],
+  [
+    "numeric",
+    17,
+    [
+      "How many days of notice are required for book loans? Answer with a number only.",
+      "Requests for film loans require 4 days of advance notice. Requests for game loans require 7 days of advance notice. Requests for book loans require {} days of advance notice.",
+      "9",
+      "12",
+      [
+        [
+          "How many days of notice are required for film loans? Answer with a number only.",
+          "4"
+        ],
+        [
+          "How many days of notice are required for game loans? Answer with a number only.",
+          "7"
+        ]
+      ],
+      "For book loans, how many days in advance should I apply? Give only the number."
+    ]
+  ],
+  [
+    "numeric",
+    18,
+    [
+      "How many days of notice are required for floor repairs? Answer with a number only.",
+      "Employees must give {} days of notice for floor repairs. Employees must give 9 days of notice for roof repairs. Employees must give 12 days of notice for door repairs.",
+      "2",
+      "5",
+      [
+        [
+          "How many days of notice are required for roof repairs? Answer with a number only.",
+          "9"
+        ],
+        [
+          "How many days of notice are required for door repairs? Answer with a number only.",
+          "12"
+        ]
+      ],
+      "For floor repairs, how many days in advance should I apply? Give only the number."
+    ]
+  ],
+  [
+    "numeric",
+    19,
+    [
+      "How many days of notice are required for phone orders? Answer with a number only.",
+      "Employees must give 2 days of notice for tablet orders. Employees must give {} days of notice for phone orders. Employees must give 5 days of notice for laptop orders.",
+      "7",
+      "10",
+      [
+        [
+          "How many days of notice are required for tablet orders? Answer with a number only.",
+          "2"
+        ],
+        [
+          "How many days of notice are required for laptop orders? Answer with a number only.",
+          "5"
+        ]
+      ],
+      "For phone orders, how many days in advance should I apply? Give only the number."
+    ]
+  ],
+  [
+    "numeric",
+    20,
+    [
+      "How many days of notice are required for dock access? Answer with a number only.",
+      "Employees must give 7 days of notice for pier access. Employees must give 10 days of notice for port access. Employees must give {} days of notice for dock access.",
+      "12",
+      "3",
+      [
+        [
+          "How many days of notice are required for pier access? Answer with a number only.",
+          "7"
+        ],
+        [
+          "How many days of notice are required for port access? Answer with a number only.",
+          "10"
+        ]
+      ],
+      "For dock access, how many days in advance should I apply? Give only the number."
+    ]
+  ],
+  [
+    "numeric",
+    21,
+    [
+      "How many days of notice are required for class changes? Answer with a number only.",
+      "For class changes, the required notice period is {} days. For exam changes, the required notice period is 12 days. For schedule changes, the required notice period is 3 days.",
+      "5",
+      "8",
+      [
+        [
+          "How many days of notice are required for exam changes? Answer with a number only.",
+          "12"
+        ],
+        [
+          "How many days of notice are required for schedule changes? Answer with a number only.",
+          "3"
+        ]
+      ],
+      "For class changes, how many days in advance should I apply? Give only the number."
+    ]
+  ],
+  [
+    "numeric",
+    22,
+    [
+      "How many days of notice are required for coaching? Answer with a number only.",
+      "For tutoring, the required notice period is 5 days. For coaching, the required notice period is {} days. For counseling, the required notice period is 8 days.",
+      "10",
+      "13",
+      [
+        [
+          "How many days of notice are required for tutoring? Answer with a number only.",
+          "5"
+        ],
+        [
+          "How many days of notice are required for counseling? Answer with a number only.",
+          "8"
+        ]
+      ],
+      "For coaching, how many days in advance should I apply? Give only the number."
+    ]
+  ],
+  [
+    "numeric",
+    23,
+    [
+      "How many days of notice are required for garden tours? Answer with a number only.",
+      "For museum tours, the required notice period is 10 days. For city tours, the required notice period is 13 days. For garden tours, the required notice period is {} days.",
+      "3",
+      "6",
+      [
+        [
+          "How many days of notice are required for museum tours? Answer with a number only.",
+          "10"
+        ],
+        [
+          "How many days of notice are required for city tours? Answer with a number only.",
+          "13"
+        ]
+      ],
+      "For garden tours, how many days in advance should I apply? Give only the number."
+    ]
+  ],
+  [
+    "numeric",
+    24,
+    [
+      "How many days of notice are required for summer courses? Answer with a number only.",
+      "Requests for summer courses require {} days of advance notice. Requests for winter courses require 3 days of advance notice. Requests for spring courses require 6 days of advance notice.",
+      "8",
+      "11",
+      [
+        [
+          "How many days of notice are required for winter courses? Answer with a number only.",
+          "3"
+        ],
+        [
+          "How many days of notice are required for spring courses? Answer with a number only.",
+          "6"
+        ]
+      ],
+      "For summer courses, how many days in advance should I apply? Give only the number."
+    ]
+  ],
+  [
+    "numeric",
+    25,
+    [
+      "How many days of notice are required for meal vouchers? Answer with a number only.",
+      "Requests for travel vouchers require 8 days of advance notice. Requests for meal vouchers require {} days of advance notice. Requests for gift vouchers require 11 days of advance notice.",
+      "13",
+      "4",
+      [
+        [
+          "How many days of notice are required for travel vouchers? Answer with a number only.",
+          "8"
+        ],
+        [
+          "How many days of notice are required for gift vouchers? Answer with a number only.",
+          "11"
+        ]
+      ],
+      "For meal vouchers, how many days in advance should I apply? Give only the number."
+    ]
+  ],
+  [
+    "numeric",
+    26,
+    [
+      "How many days of notice are required for family housing? Answer with a number only.",
+      "Requests for student housing require 13 days of advance notice. Requests for guest housing require 4 days of advance notice. Requests for family housing require {} days of advance notice.",
+      "6",
+      "9",
+      [
+        [
+          "How many days of notice are required for student housing? Answer with a number only.",
+          "13"
+        ],
+        [
+          "How many days of notice are required for guest housing? Answer with a number only.",
+          "4"
+        ]
+      ],
+      "For family housing, how many days in advance should I apply? Give only the number."
+    ]
+  ],
+  [
+    "numeric",
+    27,
+    [
+      "How many days of notice are required for desk moves? Answer with a number only.",
+      "Employees must give {} days of notice for desk moves. Employees must give 6 days of notice for office moves. Employees must give 9 days of notice for lab moves.",
+      "11",
+      "2",
+      [
+        [
+          "How many days of notice are required for office moves? Answer with a number only.",
+          "6"
+        ],
+        [
+          "How many days of notice are required for lab moves? Answer with a number only.",
+          "9"
+        ]
+      ],
+      "For desk moves, how many days in advance should I apply? Give only the number."
+    ]
+  ],
+  [
+    "numeric",
+    28,
+    [
+      "How many days of notice are required for poster printing? Answer with a number only.",
+      "Employees must give 11 days of notice for card printing. Employees must give {} days of notice for poster printing. Employees must give 2 days of notice for book printing.",
+      "4",
+      "7",
+      [
+        [
+          "How many days of notice are required for card printing? Answer with a number only.",
+          "11"
+        ],
+        [
+          "How many days of notice are required for book printing? Answer with a number only.",
+          "2"
+        ]
+      ],
+      "For poster printing, how many days in advance should I apply? Give only the number."
+    ]
+  ],
+  [
+    "numeric",
+    29,
+    [
+      "How many days of notice are required for new accounts? Answer with a number only.",
+      "Employees must give 4 days of notice for account closures. Employees must give 7 days of notice for password resets. Employees must give {} days of notice for new accounts.",
+      "9",
+      "12",
+      [
+        [
+          "How many days of notice are required for account closures? Answer with a number only.",
+          "4"
+        ],
+        [
+          "How many days of notice are required for password resets? Answer with a number only.",
+          "7"
+        ]
+      ],
+      "For new accounts, how many days in advance should I apply? Give only the number."
+    ]
+  ],
+  [
+    "numeric",
+    30,
+    [
+      "How many days of notice are required for concerts? Answer with a number only.",
+      "For concerts, the required notice period is {} days. For exhibitions, the required notice period is 9 days. For lectures, the required notice period is 12 days.",
+      "2",
+      "5",
+      [
+        [
+          "How many days of notice are required for exhibitions? Answer with a number only.",
+          "9"
+        ],
+        [
+          "How many days of notice are required for lectures? Answer with a number only.",
+          "12"
+        ]
+      ],
+      "For concerts, how many days in advance should I apply? Give only the number."
+    ]
+  ],
+  [
+    "numeric",
+    31,
+    [
+      "How many days of notice are required for air freight? Answer with a number only.",
+      "For rail freight, the required notice period is 2 days. For air freight, the required notice period is {} days. For sea freight, the required notice period is 5 days.",
+      "7",
+      "10",
+      [
+        [
+          "How many days of notice are required for rail freight? Answer with a number only.",
+          "2"
+        ],
+        [
+          "How many days of notice are required for sea freight? Answer with a number only.",
+          "5"
+        ]
+      ],
+      "For air freight, how many days in advance should I apply? Give only the number."
+    ]
+  ],
+  [
+    "numeric",
+    32,
+    [
+      "How many days of notice are required for visa applications? Answer with a number only.",
+      "For passport renewals, the required notice period is 7 days. For permit extensions, the required notice period is 10 days. For visa applications, the required notice period is {} days.",
+      "12",
+      "3",
+      [
+        [
+          "How many days of notice are required for passport renewals? Answer with a number only.",
+          "7"
+        ],
+        [
+          "How many days of notice are required for permit extensions? Answer with a number only.",
+          "10"
+        ]
+      ],
+      "For visa applications, how many days in advance should I apply? Give only the number."
+    ]
+  ],
+  [
+    "numeric",
+    33,
+    [
+      "How many days of notice are required for car rentals? Answer with a number only.",
+      "Requests for car rentals require {} days of advance notice. Requests for bike rentals require 12 days of advance notice. Requests for boat rentals require 3 days of advance notice.",
+      "5",
+      "8",
+      [
+        [
+          "How many days of notice are required for bike rentals? Answer with a number only.",
+          "12"
+        ],
+        [
+          "How many days of notice are required for boat rentals? Answer with a number only.",
+          "3"
+        ]
+      ],
+      "For car rentals, how many days in advance should I apply? Give only the number."
+    ]
+  ],
+  [
+    "numeric",
+    34,
+    [
+      "How many days of notice are required for budget reviews? Answer with a number only.",
+      "Requests for staff reviews require 5 days of advance notice. Requests for budget reviews require {} days of advance notice. Requests for project reviews require 8 days of advance notice.",
+      "10",
+      "13",
+      [
+        [
+          "How many days of notice are required for staff reviews? Answer with a number only.",
+          "5"
+        ],
+        [
+          "How many days of notice are required for project reviews? Answer with a number only.",
+          "8"
+        ]
+      ],
+      "For budget reviews, how many days in advance should I apply? Give only the number."
+    ]
+  ],
+  [
+    "numeric",
+    35,
+    [
+      "How many days of notice are required for night shifts? Answer with a number only.",
+      "Requests for morning shifts require 10 days of advance notice. Requests for weekend shifts require 13 days of advance notice. Requests for night shifts require {} days of advance notice.",
+      "3",
+      "6",
+      [
+        [
+          "How many days of notice are required for morning shifts? Answer with a number only.",
+          "10"
+        ],
+        [
+          "How many days of notice are required for weekend shifts? Answer with a number only.",
+          "13"
+        ]
+      ],
+      "For night shifts, how many days in advance should I apply? Give only the number."
+    ]
+  ]
+]

@@ -1,0 +1,25 @@
+\\begin{table*}[!t]
+\\centering
+\\footnotesize
+\\setlength{\\tabcolsep}{2pt}
+\\renewcommand{\\arraystretch}{1.25}
+\\caption{Results on the 5$\\times$ expanded ParameterWord test set (75 documents, 380 events = 5 balanced groups $\\times$ 15 docs / 76 events, seed 20260901). Each cell reports the 5-group mean $\\pm$ SD.}
+\\label{tab:main-test5x}
+\\begin{tabular*}{\\textwidth}{@{\\extracolsep{\\fill}}l*{10}{c}@{}}
+\\toprule
+\\textbf{Method} & \\textbf{F1} $\\uparrow$ & \\textbf{F2} $\\uparrow$ & \\textbf{F3} $\\uparrow$ & \\textbf{F4} $\\uparrow$ & \\textbf{F5} $\\downarrow$ & \\textbf{F6} $\\uparrow$ & \\textbf{F7} $\\uparrow$ & \\textbf{F8} $\\uparrow$ & \\textbf{F9} $\\uparrow$ & \\textbf{F10} $\\uparrow$ \\\\
+\\midrule
+\\multicolumn{11}{@{}l}{\\textbf{Qwen3.5-4B}} \\\\
+RAG & 61.49$\\pm$10.92 & 23.68$\\pm$12.55 & 65.35$\\pm$13.12 & 57.89$\\pm$11.24 & 77.37$\\pm$13.04 & 28.68$\\pm$10.73 & 43.16$\\pm$11.10 & 20.00$\\pm$9.95 & 21.58$\\pm$10.05 & 18.05$\\pm$5.03 \\\\
+Doc-to-LoRA & --- & --- & --- & --- & --- & 17.17$\\pm$4.39 & 10.26$\\pm$1.95 & 6.84$\\pm$4.10 & 7.11$\\pm$3.30 & 26.49$\\pm$2.22 \\\\
+PW LoRA & 61.67$\\pm$11.76 & 100.00$\\pm$0.00 & 53.33$\\pm$15.66 & 52.98$\\pm$9.66 & 35.00$\\pm$12.40 & 69.43$\\pm$5.53 & 73.42$\\pm$7.23 & 85.53$\\pm$3.60 & 84.47$\\pm$4.78 & 75.31$\\pm$5.56 \\\\
+PW KV & 61.67$\\pm$11.76 & 100.00$\\pm$0.00 & 57.37$\\pm$12.15 & 55.79$\\pm$9.91 & 31.31$\\pm$13.84 & 58.30$\\pm$4.02 & 68.68$\\pm$5.13 & 70.79$\\pm$3.28 & 69.74$\\pm$5.34 & 69.17$\\pm$4.49 \\\\
+\\midrule
+\\multicolumn{11}{@{}l}{\\textbf{Llama-3.1-8B}} \\\\
+RAG & 55.61$\\pm$7.23 & 25.53$\\pm$10.63 & 58.86$\\pm$8.68 & 51.05$\\pm$8.55 & 78.69$\\pm$7.75 & 25.28$\\pm$9.28 & 40.00$\\pm$10.47 & 17.63$\\pm$6.56 & 18.95$\\pm$7.87 & 13.93$\\pm$5.41 \\\\
+Doc-to-LoRA & --- & --- & --- & --- & --- & 15.85$\\pm$4.78 & 10.26$\\pm$4.78 & 6.05$\\pm$3.55 & 7.37$\\pm$2.73 & 25.65$\\pm$4.07 \\\\
+PW LoRA & 57.02$\\pm$7.09 & 100.00$\\pm$0.00 & 50.09$\\pm$11.48 & 48.60$\\pm$9.14 & 31.32$\\pm$7.64 & 65.47$\\pm$4.14 & 68.95$\\pm$5.31 & 83.16$\\pm$3.14 & 84.74$\\pm$5.47 & 73.16$\\pm$3.94 \\\\
+PW KV & 57.02$\\pm$7.09 & 99.74$\\pm$0.59 & 56.14$\\pm$9.11 & 50.96$\\pm$9.42 & 29.74$\\pm$5.47 & 66.04$\\pm$5.46 & 68.68$\\pm$5.05 & 81.31$\\pm$4.87 & 81.58$\\pm$6.24 & 72.10$\\pm$3.93 \\\\
+\\bottomrule
+\\end{tabular*}
+\\end{table*}

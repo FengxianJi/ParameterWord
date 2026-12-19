@@ -1,0 +1,41 @@
+{
+  "schema": "parameterword.test5x-dedup-audit.v1",
+  "seed": 20260901,
+  "verified_zero_overlap_layers": [
+    "layer1_id_sha256",
+    "layer2_substring_title",
+    "layer3_word_13gram",
+    "layer4_event_qa"
+  ],
+  "existing_docs_indexed": 130,
+  "existing_events_indexed": 891,
+  "existing_13grams_indexed": 669337,
+  "candidates_screened": {
+    "ropes": 233,
+    "squad": 53
+  },
+  "rejected_layer1_id_or_sha256": {
+    "ropes": 0,
+    "squad": 0
+  },
+  "rejected_layer2_substring_or_title": {
+    "ropes": 0,
+    "squad": 0
+  },
+  "rejected_layer3_13gram_overlap": {
+    "ropes": 13,
+    "squad": 0
+  },
+  "rejected_layer4_event_qa_dup": {
+    "ropes": 0,
+    "squad": 0
+  },
+  "rejected_insufficient_usable_events": {
+    "ropes": 195,
+    "squad": 3
+  },
+  "accepted_pool": {
+    "ropes": 25,
+    "squad": 50
+  }
+}

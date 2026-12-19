@@ -1,0 +1,56 @@
+{
+  "schema": "parameterword.test5x-corpus-receipt.v1",
+  "seed": 20260901,
+  "total_documents": 75,
+  "total_events": 380,
+  "total_probes": 2660,
+  "total_kv_probes": 2660,
+  "groups": {
+    "g1_orig": {
+      "docs": 15,
+      "events": 76
+    },
+    "g2_ext": {
+      "docs": 15,
+      "events": 76
+    },
+    "g3_ext": {
+      "docs": 15,
+      "events": 76
+    },
+    "g4_ext": {
+      "docs": 15,
+      "events": 76
+    },
+    "g5_ext": {
+      "docs": 15,
+      "events": 76
+    }
+  },
+  "files": {
+    "documents.jsonl": {
+      "bytes": 199410,
+      "sha256": "0fe81e8d79e55269e176d11b9424597ddb9242f6f6f2a095d23e43877d89c6dd"
+    },
+    "events.jsonl": {
+      "bytes": 140417,
+      "sha256": "0fc77c5718a86a126d263e1d0b7b8a792b200a13f01eb9b94f0bc392c41d3a54"
+    },
+    "probes.jsonl": {
+      "bytes": 769451,
+      "sha256": "401d04f919dbaa24b0fee473e80aba49c438cb640d66b0966fd35cb0210d144e"
+    },
+    "kv_normalized_probes.jsonl": {
+      "bytes": 723675,
+      "sha256": "9c8249139be55a549e4574f5670f7f198ce0c88ce3ee5ef58efb1169187ccadb"
+    },
+    "group_manifest.json": {
+      "bytes": 18389,
+      "sha256": "cb7253a7b496feac6f9d8b0cd4c46feadd03122cd03f9d92bf1c4791cf12d8ca"
+    },
+    "dedup_audit_receipt.json": {
+      "bytes": 824,
+      "sha256": "d76b76283fd5109ef4717d6ad7749c31a21a6c27ca0736b7018036a426960013"
+    }
+  }
+}
