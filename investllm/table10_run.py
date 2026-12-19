@@ -8,13 +8,13 @@ root.mkdir(parents=True,exist_ok=True)
 os.environ['PW_OUTPUT_ROOT']=str(root.resolve())
 from demo.backend import main as api,edit_gate
 from demo.backend.engine import KINDS,exact
-from demo.backend.writers import get_writer,fit
+from demo.backend.writers import get_writer
 writer=get_writer(m)
 gate=edit_gate.validate
 def measure(w,kind,path,meta,controls):
     if group=='numeric':
-        assert len(fit.ids(text))<256
-        info=dict(meta,cut=w.tok.decode(fit.ids(text),skip_special_tokens=True))
+        assert len(w.ids(text))<256
+        info=dict(meta,cut=w.tok.decode(w.ids(text),skip_special_tokens=True))
         for label,prompt in [('registered',q),('rewrite',rest[0])]:
             p=instruction+prompt
             row[label]=dict(base=w.without_block(info,p),active=w.answer(kind,path,info,p))

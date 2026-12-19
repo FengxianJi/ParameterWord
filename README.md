@@ -2,7 +2,7 @@
 
 ParameterWord is a research prototype for editing facts stored in model parameters. An editor can compile a fact, propose a revision, check its effect on other answers, and inspect or restore a previous version. PW-Studio exposes these operations in a browser.
 
-[Watch the 1 min 59 s demonstration](video/ParameterWord.mp4) · [Studio guide](03_demo_system/README.md)
+[Watch the 1 min 59 s demonstration](video/ParameterWord.mp4) · [Model code and training instructions](03_demo_system/parameterword_arch/models/README.md) · [Studio guide](03_demo_system/README.md)
 
 The demonstration follows a leave policy through two editing sessions. It shows how Studio rejects a revision, publishes a corrected draft, reads an earlier version and restores it. The video uses captured interface states with shortened waits, English narration and embedded captions.
 
@@ -25,7 +25,7 @@ The tests exercise version publication, failed updates, historical reads, rollba
 bash 03_demo_system/studio.sh
 ```
 
-Open `http://127.0.0.1:7860` on the host running the server. The UI and health endpoint work on CPU. Live compilation and model queries require a CUDA GPU, a compatible backbone and its matching generator checkpoint. Model loading is offline. The current worker initializes the generator for every compiler on a given backbone.
+Open `http://127.0.0.1:7860` on the host running the server. The UI and health endpoint work on CPU. Live compilation and model queries require a CUDA GPU and the selected backbone. Model loading is offline. Only PW-LoRA (D2L_train) requires a matching generator checkpoint in Studio.
 
 | Local directory or file pattern | Purpose |
 |---|---|
@@ -34,7 +34,7 @@ Open `http://127.0.0.1:7860` on the host running the server. The UI and health e
 | `link/models/ParameterWord/*/qwen*/best_dev.safetensors` | Qwen generator weights |
 | `link/models/ParameterWord/*/llama*/best_dev.safetensors` | Llama generator weights |
 
-Provide one matching checkpoint per backbone. Set `PW_OUTPUT_ROOT` to choose a private session directory. Set `PW_PYTHON` to select a Python executable. The [Slurm example](03_demo_system/studio.slurm) requests one GPU and inherits the submission environment.
+For D2L compilation, provide one matching checkpoint for the selected backbone. Set `PW_OUTPUT_ROOT` to choose a private session directory. Set `PW_PYTHON` to select a Python executable. The [Slurm example](03_demo_system/studio.slurm) requests one GPU and inherits the submission environment.
 
 ## How a revision works
 
@@ -47,7 +47,7 @@ Provide one matching checkpoint per backbone. Set `PW_OUTPUT_ROOT` to choose a p
 | Paper component | Implementation |
 |---|---|
 | Studio and version management | [Browser API](03_demo_system/demo/backend/main.py), [workbench](03_demo_system/demo/backend/engine.py), [catalog](03_demo_system/parameterword_arch/control_plane/cow_catalog.py) |
-| Three compilers | [Studio writer](03_demo_system/demo/backend/writers.py), [LoRA](investllm/pw_guard.py), [D2L refinement](investllm/pwd2l_tune.py), [KV](investllm/pw_guard_kv.py) |
+| Three compilers | [Block writer](03_demo_system/parameterword_arch/models/writer.py), [PW-LoRA and PW-KV](03_demo_system/parameterword_arch/models/local.py), [generator](03_demo_system/parameterword_arch/models/hypernetwork.py), [D2L refinement](03_demo_system/parameterword_arch/models/refinement.py) |
 | Adaptive Rank Block Scheduling | [Rank selection](investllm/hier_arbs_final.py), [router comparison](investllm/hier_router_compare.py), [read path](investllm/pwd2l_arbs.py) |
 | Main evaluation | [Lifecycle scenarios](investllm/pwd2l_data.py), [baselines](investllm/base5x.py), [guarded reads](investllm/pw_soft.py), [group statistics](investllm/pwd2l_5x_score.py) |
 | Validation | [Interactive gate](03_demo_system/demo/backend/edit_gate.py), [paired activation](investllm/gate_fresh_pair.py), [replay metrics](investllm/gate_fresh_pair_score.py) |
