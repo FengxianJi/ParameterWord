@@ -11,8 +11,8 @@ The benchmark loader expects a local `data/` directory containing the original s
 The evaluation uses local GPU indices 0 through 3 for drivers that iterate over every fourth document. A single worker only processes its own shard. The recorded protocol uses the following stages.
 
 1. Run the baseline drivers `base5x.py` and `base5x_static.py` for both backbones. Aggregate with `base5x_score.py`.
-2. Use `pwd2l_run.py train` to prepare the original Qwen adapter cache. Run `pwd2l_1x.py` and `pwd2l_5x.py` for each backbone, then `pwd2l_5x_score.py`. The direct generator control uses `pwd2l_arbs.py`.
-3. The reader stages use `pwd2l_examples.py` and `pwd2l_structure.py`. The local writers use `pw_guard.py` and `pw_guard_kv.py`. Use `pw_soft.py` for the mixed read policy and `pw_soft_score.py` for aggregation. The main scores depend on the original reader choices and per-version artifacts.
+2. Use `pwd2l_run.py train` to prepare the original Qwen adapter cache. Generate the direct controls with `pwd2l_arbs.py` for both backbones. Run `pwd2l_1x.py` for each backbone, then `pwd2l_1x_score.py`. Run `pwd2l_5x.py` for each backbone before `pwd2l_5x_score.py`.
+3. The reader stages use `pwd2l_reader.py`, `pwd2l_examples.py` and `pwd2l_structure.py`. The local writers use `pw_guard.py` and `pw_guard_kv.py`. The Llama KV path also uses `pw_guard_align.py`. Use `pw_soft.py` for the mixed read policy and `pw_soft_score.py` for aggregation. The main scores depend on the original reader choices and per-version artifacts.
 4. For supplementary analyses, `supp_blocks.py` compares block activation settings. `reviewer.py` evaluates full-source access. `supp_studio.py` exercises isolated transaction sessions and process recovery.
 
 ## Paired validation
