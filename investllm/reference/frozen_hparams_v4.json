@@ -1,0 +1,20 @@
+{
+  "lora": {
+    "qwen35_4b": {
+      "dev_source": "dev_lora_qwen_v4.json",
+      "rank": 32,
+      "alpha": 64.0,
+      "lr": 0.0002,
+      "steps": 120,
+      "min_steps": 16,
+      "check_every": 8,
+      "eos_weight": 3.0,
+      "kl_coef": 8.0,
+      "l2_coef": 0.05,
+      "stop_loss": 0.03,
+      "kl_stop": 0.015,
+      "train_tokens": 14000,
+      "eval_tokens": 14000
+    }
+  }
+}

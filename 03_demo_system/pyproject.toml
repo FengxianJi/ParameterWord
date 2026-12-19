@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "parameterword-arch"
+version = "1.0.0"
+description = "Three-plane ParameterWord architecture (Validation / Control / Parameter Planes) with CoW Modular Block Store and Frozen LLM Backbone."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.0",
+    "safetensors>=0.4",
+]
+
+[project.optional-dependencies]
+hf = ["transformers>=4.45"]
+demo = ["fastapi>=0.110", "uvicorn>=0.29", "httpx>=0.27"]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["parameterword_arch*", "experiments*", "demo*"]
+
+[tool.setuptools.package-data]
+"demo.backend" = ["index.html"]

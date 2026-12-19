@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ParameterWord Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#203249;font:15px/1.6 system-ui,sans-serif}
+header,main{max-width:1100px;margin:auto;padding:20px 28px}header,.line{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header{border-bottom:1px solid #dbe1e8;font-size:19px;letter-spacing:-.4px}
+.logo{background:#125c54;color:white;padding:5px 10px;border-radius:9px;font-weight:700}
+small,#status{font-size:13px;color:#53667a}header small{margin-left:auto}
+h2{font-size:18px;margin:0 0 12px}label{display:block;margin:13px 0 5px;font-size:13px;font-weight:600}
+input,select,textarea,button{font:inherit;color:inherit;border:1px solid #cbd4de;border-radius:8px;padding:9px 12px;background:#fff}
+input,textarea{width:100%}select{max-width:100%}textarea{min-height:138px;resize:vertical}
+button{cursor:pointer;font-weight:600}button:hover{border-color:#126656}button:disabled{opacity:.55;cursor:wait}
+.primary{background:#126656;color:white;border-color:#126656}.board{display:grid;grid-template-columns:1.15fr 1fr;gap:18px}
+section{background:white;border:1px solid #dfe5eb;border-radius:14px;padding:24px;min-width:0}
+#status{margin:15px 0;overflow-wrap:anywhere}#status.bad{color:#a53926}#answer{background:#edf7f3;color:#09594e;padding:15px;min-height:75px;white-space:pre-wrap;border-radius:9px;overflow-wrap:anywhere}
+hr{border:0;border-top:1px solid #e0e6eb;margin:22px 0}#history{max-height:220px;overflow:auto;font-size:13px}
+.item{border-bottom:1px solid #edf0f3;padding:7px 0}.line>div{flex:1}.top{align-items:end}#ver{font:13px monospace;background:#e6ebf0;border-radius:6px;padding:4px 10px}
+@media(max-width:760px){.board{display:block}section{margin-bottom:16px}main,header{padding:16px}.top>div{min-width:45%}}
+</style>
+<header><span class="logo">PW</span><b>ParameterWord Studio</b><small id="gpu">Connecting</small></header>
+<main>
+<div class="line top">
+<div><label for="model">Backbone</label><select id="model"></select></div>
+<div><label for="writer">Compiler</label><select id="writer"></select></div>
+<span id="ver">Draft</span><button id="reset">New session</button>
+</div>
+<div id="status" role="status">Enter a fact and a question with its answer. Each configuration has its own session.</div>
+<div class="board">
+<section>
+<h2>Document editor</h2>
+<label for="title">Policy</label><input id="title" value="Asteria">
+<label for="text">Document text</label><textarea id="text">Asteria's capital is Solis.</textarea>
+<label for="key">Registered question</label><input id="key" value="What is Asteria's capital?">
+<label for="target">Target answer</label><input id="target" value="Solis">
+<p><small>The answer must occur in the text. Studio masks it and checks recall.</small></p>
+<details id="guard" hidden><summary>Pre-commit checks</summary>
+<select id="gate" aria-label="Validation mode"><option value="target">Target only</option><option value="full">Full Gate · Scope and behavior</option></select>
+<div id="probes" hidden>
+<small>Protect two facts. Each answer must appear once before and after the edit. Only correct answers with the block off can regress.</small>
+<label for="c1">Protected question 1</label><input id="c1"><label for="a1">Answer 1</label><input id="a1">
+<label for="c2">Protected question 2</label><input id="c2"><label for="a2">Answer 2</label><input id="a2">
+</div></details>
+<div class="line"><button class="primary" id="write">Compile and save</button><button id="example">Example</button><button id="off">Deactivate</button></div>
+</section>
+<section>
+<h2>Ask a version</h2>
+<label for="ask">Question</label><input id="ask" value="What is Asteria's capital?">
+<div class="line" style="margin:14px 0"><select id="version" aria-label="Select a version"><option value="">Current</option></select><button class="primary" id="read">Ask</button><button id="back">Roll back</button></div>
+<div id="answer">Ready for a question</div>
+<hr><h2>Version history</h2><div id="history"></div>
+</section></div></main>
+<script>
+const el=id=>document.getElementById(id), value=id=>el(id).value.trim()
+let sid,uid,ok=false
+function show(text,bad=false){el('status').textContent=text;el('status').className=bad?'bad':''}
+async function call(route,data){
+ const res=await fetch('/api/'+route,data===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+ if(!res.ok){let err=await res.text();try{err=JSON.parse(err).detail}catch{}throw Error(typeof err==='string'?err:JSON.stringify(err))}
+ return res.json()
+}
+const conf=()=>value('model')+'/'+value('writer')
+const api=(route,data)=>call('sessions/'+sid+'/'+route,data)
+el('gate').onchange=()=>{el('probes').hidden=value('gate')!=='full'}
+function clear(){uid=sid=null;el('guard').hidden=true;el('gate').value='target';el('probes').hidden=true
+ for(const k of ['c1','c2','a1','a2'])el(k).value=''
+ el('ver').textContent='Draft';el('write').textContent='Compile and save';el('history').replaceChildren();el('version').replaceChildren(new Option('Current',''));el('answer').textContent='Ready for a question'}
+async function refresh(){
+ let s=await api('state'),u=s.units[0];uid=u?.unit_id;el('guard').hidden=!uid
+ el('ver').textContent=s.version_id
+ el('write').textContent=u?'Compile and update':'Compile and save'
+ if(u){for(let [id,k] of [['text','content'],['title','title'],['key','question'],['ask','question'],['target','answer']])el(id).value=u[k]}
+ el('history').replaceChildren();el('version').replaceChildren(new Option('Current',''))
+ for(let r of s.audit_entries.slice().reverse()){
+  const v=r.version_id;if(!v)continue
+  el('version').add(new Option(v,v))
+  const div=document.createElement('div');div.className='item';div.textContent=v+' · '+r.operation;el('history').append(div)
+ }
+}
+async function switchTo(fresh=false){
+ clear();sid=fresh?null:localStorage.getItem('pw/'+conf())
+ if(sid){try{await refresh()}catch{clear()}}
+ show(sid?'Session restored.':'New session. Enter a document and a target answer.')
+}
+function action(id,fn,event='onclick'){el(id)[event]=async()=>{
+ document.querySelectorAll('button,select,input,textarea').forEach(e=>e.disabled=true)
+ try{await fn()}catch(e){show(e.message,true)}finally{document.querySelectorAll('button,select,input,textarea').forEach(e=>e.disabled=false)}
+}}
+for(const id of ['model','writer'])action(id,()=>switchTo(),'onchange')
+action('reset',()=>{localStorage.removeItem('pw/'+conf());return switchTo(true)})
+action('example',()=>{el('text').value="Asteria's capital is Lunaris.";el('target').value='Lunaris';el('key').value="What is Asteria's capital?"})
+action('write',async()=>{
+ if(!ok)throw Error('Connect a GPU worker first.')
+ if(['text','title','target','key'].some(k=>!value(k)))throw Error('Complete all fields.')
+ show('Compiling the candidate and checking its answers…')
+ if(!sid){sid=(await call('sessions',{model_id:value('model'),adapter_id:value('writer')})).session_id;localStorage.setItem('pw/'+conf(),sid)}
+ const controls=uid&&value('gate')==='full'?[1,2].map(i=>({question:value('c'+i),answer:value('a'+i)})):null
+ if(controls?.some(c=>!c.question||!c.answer))throw Error('Enter both protected questions and their answers.')
+ const data=uid?await api('units/'+uid+'/edit',{controls,expected_version:el('ver').textContent,new_content:value('text'),new_answer:value('target'),question:value('key')}):(await api('documents',{title:value('title'),text:value('text'),question:value('key'),answer:value('target')})).units[0]
+ await refresh();el('answer').textContent='Ready for a question';show('Published '+data.version_id+' · '+data.steps+' steps · Target verified'+(data.validation?.mode==='full'?' · Scope verified · Eligible controls '+data.validation.eligible+'/2':''))
+})
+action('read',async()=>{
+ if(!sid)throw Error('Compile a block first.')
+ const v=value('version');show('Reading the selected version…')
+ const r=await api('query',{query:value('ask'),unit_id:v?null:uid,version_id:v||null})
+ el('answer').textContent=r.answer||'No response';show('Read '+r.version_id+' · '+r.block_id.slice(0,10))
+})
+action('back',async()=>{if(!value('version'))throw Error('Select a previous version.');await api('rollback',{target_version_id:value('version')});await refresh();el('answer').textContent='Ready for a question';show('Rollback complete.')})
+action('off',async()=>{if(!uid)throw Error('No active unit.');await api('units/'+uid+'/deactivate',{});await refresh();el('answer').textContent='Unit deactivated';show('Previous versions are still available.')})
+call('health').then(h=>{ok=h.gpu;el('gpu').textContent=ok?'GPU connected':'No GPU';for(let [id,list] of [['model',h.models],['writer',h.compilers]])for(let [k,v] of Object.entries(list))el(id).add(new Option(v,k));return switchTo()}).catch(e=>show(e.message,true))
+</script></html>
